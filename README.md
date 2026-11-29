@@ -24,7 +24,7 @@ line.
   with `pg_isready -h 127.0.0.1`. If your server uses another port, add `-p` and
   that number. The reply is `accepting connections`. If the command is missing,
   add the PostgreSQL `bin` folder to `PATH`. The database doctor reads the server
-  version and fails when the server is not version 18.
+  version and fails when the server isn't version 18.
 - Python 3.15.x, which runs the runner and your code. The doctors and the Block 1
   checker accept the 3.15 series and reject a later series, such as 3.16. On
   Windows, check it with `py -3.15 --version`. On macOS and Linux, check it with
@@ -217,7 +217,7 @@ createdb "${CONN[@]}" "$DB"
 pg_restore "${CONN[@]}" --no-owner --dbname "$DB" "$ARCHIVE"
 ```
 
-Run the count query after the restore. A dependent table does not block this
+Run the count query after the restore. A dependent table doesn't block this
 route. The new database starts empty.
 
 Write the two No-SQL responses in `answers/nosql.md` under its headings. The
