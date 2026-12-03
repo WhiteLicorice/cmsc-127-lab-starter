@@ -301,8 +301,12 @@ After the cases, the runner checks each invariant. The checks are:
   supplier determining its city. The runner reads the catalog, PostgreSQL's own
   description of the tables, and confirms that a key enforces each rule.
 - **Work in SQL.** Each report must run as SQL.
-- **Required features.** A view, a saved query that acts like a table, must
-  contain a named SQL feature.
+- **Required features.** For a report file, the runner removes comments and
+  quoted strings from the file and searches the remaining text for a named
+  feature. For `NULL` handling only, it also searches the views the report
+  reads. A missing feature prints a warning and doesn't fail the check. For a
+  required view, the runner checks that the view exists in the catalog and
+  that a migration created it.
 - **Index.** An index lets PostgreSQL find rows without reading every row. A
   migration must create the required one.
 - **Backup and restore.** A backup must restore the same rows.
