@@ -279,8 +279,15 @@ The runner supports ten case kinds:
 | `race` | Ordered steps on two sessions, each one an open connection to the database. |
 | `query` | A SQL file, run directly. |
 | `document` | The structure of a Markdown file. |
-| `report` | A report SQL file named in a JSON body. |
+| `report` | Runs the report SQL file the JSON body names and compares its rows. |
 | `view` | That a report reads a required view, proven from the catalog. |
+
+A `report` case executes its report file as SQL, so PostgreSQL produces the
+rows. For example, `reports/room_assignments.sql` runs as SQL. The published
+`lab3/restore-state` case uses the `state` kind for the backup round trip: the
+runner records every table row, calls `./run dump` (or `./run backup`), empties
+the tables, calls `./run restore`, and compares the rows with the recorded
+rows.
 
 A skipped check prints `SKIP` with a reason. A skip enters the total but never
 counts as a pass. A form fault stops the run before it creates a database. The
@@ -299,7 +306,6 @@ After the cases, the runner checks each invariant. The checks are:
 - **Normal form.** A rule says that one column determines another, such as a
   supplier determining its city. The runner reads the catalog, PostgreSQL's own
   description of the tables, and confirms that a key enforces each rule.
-- **Work in SQL.** Each report must run as SQL.
 - **Required features.** For a report file, the runner removes comments and
   quoted strings from the file and searches the remaining text for a named
   feature. For `NULL` handling only, it also searches the views the report
@@ -308,7 +314,6 @@ After the cases, the runner checks each invariant. The checks are:
   that a migration created it.
 - **Index.** An index lets PostgreSQL find rows without reading every row. A
   migration must create the required one.
-- **Backup and restore.** A backup must restore the same rows.
 - **Protected files.** Every file outside the writable paths matches its
   original. A new tracked file, or a new untracked file that Git doesn't
   ignore, fails when it sits outside those paths. An ignored generated file,
@@ -318,15 +323,25 @@ After the cases, the runner checks each invariant. The checks are:
 - **Contribution.** The runner prints a table of commits and changed lines by
   member and week.
 
-The runner prints each result, a count for each group, and one final count:
+The runner prints each result, a count for each group, and one final count.
+The block below is captured from one `bash check.sh` run on this starter at
+runner tag `v1.40`. Cut from the block: the contribution table at the top, the
+`Result file:` line, the other `FAIL` lines, and the other group lines:
 
 ```
 PASS lab1/health
-FAIL lab2/health
-  row 1 differs: expected [3], actual [4]
-SKIP lab3/race-driver: this platform cannot run two sessions
+FAIL lab1/reject-duplicate
+  SQLSTATE differs: expected '23505', actual '42P01'. Change the statement so it fails with the expected SQLSTATE.
+  the statement failed before it reached a constraint: a table or column does not exist. Check the names in the case file and the migration that creates them.
+  expected: {"sqlstate": "23505"}
+  actual:   {"sqlstate": "42P01"}
+PASS protected-files
+PASS pyright
+INFO contribution-record
+Group Lab 1: 1 passed, 0 failed
 == result ==
-1/3 checks passed, 1 failed, 1 skipped, 0 warnings; Pyright: 0 errors
+3/19 checks passed, 16 failed, 0 skipped, 0 warnings; Pyright: 0 errors
+Stage 1: 3/19 passed
 ```
 
 A `PASS` line means the result matched. A `FAIL` line shows the difference and
