@@ -195,8 +195,12 @@ format database dump. Run `./run restore` to refresh the database
 `CMSC127_DATABASE_URL` points at: `--clean` drops and recreates the objects the
 dump holds, so a table you added after the dump stays. A dump holds database
 objects, rows, and grant statements. It doesn't hold role definitions,
-memberships, tablespace definitions, or cluster settings. Without `--create`,
-it also doesn't hold database-level settings.
+memberships, tablespace definitions, or cluster settings. The archive holds
+database-level settings, but `./run restore` refreshes the database you already
+have, so it doesn't apply them. The drop and create route recreates the
+database. `pg_restore --create` applies the archived settings. `pg_dump
+--create` is ignored for the custom format. It belongs to the plain SQL
+route in `RESTORE.md`.
 
 When `./run restore` fails because a newer object depends on an archived one,
 the database stays unchanged. Restore the archive into an empty database
