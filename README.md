@@ -238,10 +238,10 @@ status. Every case file must appear in a manifest.
 Add your own cases in `cases/pair/manifest.json`. Use the same fields. A case
 body and its expected file stay inside `cases/pair/`. A report case names its
 query in `reports/`. The starter holds each lab's published files under
-`cases/published/<lab>/`. Keep those files unchanged. Your pair manifest stays
+`cases/published/<lab>/`. Keep those files unchanged. Your group manifest stays
 yours.
 
-A minimal pair manifest:
+A minimal group manifest:
 
 ```json
 {
