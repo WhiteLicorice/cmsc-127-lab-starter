@@ -21,7 +21,8 @@ Errors:
 - `The student is already enrolled in this section.`
 - `The student already takes this course in this term.`
 - `The section lock timed out. Try again.`
-- `Enrollment failed. No rows changed.`
+- `This database role cannot perform that operation.` (the connected role lacks the privilege, exit 1)
+- `Enrollment failed. No rows changed.` (any other unmapped database error)
 
 The unsafe SQL reads the enrollment count and inserts without a transaction. The safe SQL begins a transaction, sets a two-second lock timeout and a ten-second statement timeout, locks the section row, counts the enrollment rows, inserts when a seat remains, and commits.
 
@@ -51,7 +52,8 @@ Errors:
 - `Enter a receipt code.`
 - `Receipt code must contain 1 to 40 characters without leading or trailing spaces.`
 - `That receipt code is already in use.`
-- `Payment failed. No row changed.`
+- `This database role cannot perform that operation.` (the connected role lacks the privilege, exit 1)
+- `Payment failed. No row changed.` (any other unmapped database error)
 
 Lab 3 adds a receipt code to each payment table. Stable legacy codes identify existing rows. A check rejects blank or padded codes. A unique constraint rejects a repeated code. `NOT NULL` rejects a missing code.
 
