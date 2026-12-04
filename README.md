@@ -63,7 +63,9 @@ line.
    you set for the role when you installed PostgreSQL. If the password
    contains URL punctuation, percent-encode it before putting it in the URL.
    For example, write `@` as `%40`. On macOS, the URL uses your account name
-   and no password. Platform Differences gives that form.
+   and no password. Platform Differences gives that form. On Linux, a cluster
+   can listen on another port, such as 5433. Run `sudo pg_lsclusters` to read
+   the port. Put that port in the URL instead of `5432`.
 5. Generate the data file. Write `answers/load.py` to read
    `registration_export.csv` and write `load.sql` in this folder. Run
    `python answers/load.py` whenever you change the loader. The checks load
@@ -110,6 +112,10 @@ below.
   ```bash
   export CMSC127_DATABASE_URL='postgresql://your_user@127.0.0.1:5432/your_database'
   ```
+
+  On Linux, a cluster can listen on another port, such as 5433. Run
+  `sudo pg_lsclusters` to read the port. Put that port in the URL instead of
+  `5432`.
 - **The shell.** Windows uses Git Bash. macOS and Linux use the terminal your
   system provides.
 
@@ -235,8 +241,13 @@ On macOS, change the block in three steps:
    role. It uses your account name and no password.
 3. Change `CONN` to `CONN=(-h 127.0.0.1 -p 5432 -U "$(whoami)" -w)`.
 
-On Linux, replace the `PATH` line with
-`export PATH="/usr/lib/postgresql/18/bin:$PATH"`.
+On Linux, change the block in two steps:
+
+1. Replace the `PATH` line with
+   `export PATH="/usr/lib/postgresql/18/bin:$PATH"`.
+2. Read the port from the port column of `sudo pg_lsclusters`. The cluster
+   listens on 5432, or on a later port such as 5433 when another cluster
+   already holds 5432. Replace `5432` in `CONN` with that port.
 
 Run the count query in `answers/rows.sql` after the restore. A dependent table
 doesn't block this route. The new database starts empty.
