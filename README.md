@@ -197,10 +197,11 @@ dump holds, so a table you added after the dump stays. A dump holds database
 objects, rows, and grant statements. It doesn't hold role definitions,
 memberships, tablespace definitions, or cluster settings. The archive holds
 database-level settings, but `./run restore` refreshes the database you already
-have, so it doesn't apply them. The drop and create route recreates the
-database. `pg_restore --create` applies the archived settings. `pg_dump
---create` is ignored for the custom format. It belongs to the plain SQL
-route in `RESTORE.md`.
+have, so it doesn't apply them. `pg_restore --create` recreates the database
+from the archive and applies them. For archive formats `pg_dump` ignores
+`--create`. PostgreSQL supports `pg_dump --create` for plain SQL, but the
+plain SQL route in `RESTORE.md` omits it, so a plain SQL restore keeps the
+target database's settings.
 
 When `./run restore` fails because a newer object depends on an archived one,
 the database stays unchanged. Restore the archive into an empty database
