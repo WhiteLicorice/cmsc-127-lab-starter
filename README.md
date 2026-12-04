@@ -1,7 +1,6 @@
 # CMSC 127 Lab Starter
 
-This folder holds your pair's database work. A pair is two students who work
-together.
+This folder holds your group's database work for the semester.
 
 ## Quick Start
 
